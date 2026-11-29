@@ -4,21 +4,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.4.2</title>
-      <pubDate>Sun, 29 Nov 2026 12:47:26 +0000</pubDate>
-      <sparkle:version>1.4.2</sparkle:version>
-      <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
+      <title>Nida Connect 1.5.0</title>
+      <pubDate>Sun, 29 Nov 2026 14:29:10 +0000</pubDate>
+      <sparkle:version>1.5.0</sparkle:version>
+      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect-OSX/releases/tag/v1.4.2</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.5.0</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
-### Fixed
+### New
 
-- **The curtain opens after the screen saver.** Holding ⌘ + Esc did nothing once the screen saver, a lock or sleep had taken the keyboard from the curtain. ⌘ + Esc now works while the curtain is closed whatever has the keyboard, and the curtain comes back in front when you return.
+- **Support the developer.** A button at the bottom of the settings. It first tells you that PayPal opens in your browser; only Continue opens the donation page.
+
+### Changed
+
+- **One home for Mac and Windows.** Both apps now come from one repository with one version number. Updates keep coming by themselves; your settings, sign-in and permissions stay.
+- **Quit with the other settings.** Quit is now a row under General, and the version is at the bottom of the settings.
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect-OSX/releases/download/v1.4.2/NidaConnect-1.4.2.dmg" type="application/octet-stream" sparkle:edSignature="3gjMZqh2mmUAgwQFPeHiA0ZgUYwRShemQC0jk0F/OHDCIBQwoMLMWuiO3cASCkSCS6m+lzUz9hIZ/ibOzXSEAQ==" length="3911860"></enclosure>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.5.0/NidaConnect-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="FHa/me3UQAxbIx6bA39jxa+aiS0jlj6XDoNOHajAD8/N7OUBHtsHRigAdqyvkUE3uevRyO66PNKjD4+/i/S1Cw==" length="3969248"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: cjHgqzqryHMGB4wvbb8gAUz6cNgez4c0SEy6jQjJ8BJ/im7FOrbINY9yRIwZomId7QCGSV9qxZo0SqvJFQyjAA==
-length: 1538
+edSignature: 0ljSO06IspYp0NHbIqSg3DUStmy+A3IjYmdPwiAijzqbs/2nIMj7/NLnUymOTJL2hZhM35klFV0z2vLUvBi1DQ==
+length: 1717
 -->
