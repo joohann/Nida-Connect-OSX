@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import Combine
 import SwiftUI
 
@@ -20,7 +21,8 @@ final class CurtainState: ObservableObject {
 
 /// Shows the prayer curtain over every screen while the model has one closed, below the menu bar.
 /// It takes the keyboard and the mouse, so the Mac pauses for the prayer; holding ⌘ + Esc for two
-/// seconds opens it.
+/// seconds opens it. ⌘ + Esc is a system-wide hot key while the curtain is closed, so it works even
+/// when the curtain lost the keyboard, for instance after the screen saver or a lock.
 @MainActor
 final class CurtainPresenter {
     /// How long ⌘ + Esc must be held.
@@ -37,6 +39,9 @@ final class CurtainPresenter {
     private var keyMonitor: Any?
     private var holdTimer: Timer?
     private var holdStart: Date?
+    private var hotKey: EventHotKeyRef?
+    private var hotKeyHandler: EventHandlerRef?
+    private var wakeObservers: [(NotificationCenter, NSObjectProtocol)] = []
 
     init(model: PrayerModel, l: Localizing) {
         self.model = model
@@ -80,6 +85,8 @@ final class CurtainPresenter {
             panels.append(panel)
         }
         panels.first?.makeKey()
+        registerHotKey()
+        observeWake()
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp, .flagsChanged]) { [weak self] event in
             guard let self, self.panels.contains(where: { $0 === event.window }) else { return event }
             if event.type == .keyDown, event.keyCode == Self.escapeKey,
@@ -94,9 +101,61 @@ final class CurtainPresenter {
         cancelHold()
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
+        unregisterHotKey()
+        wakeObservers.forEach { $0.0.removeObserver($0.1) }
+        wakeObservers = []
         panels.forEach { $0.orderOut(nil) }
         panels = []
         state.moment = nil
+    }
+
+    /// ⌘ + Esc as a hot key: macOS delivers it to this app whichever window has the keyboard.
+    private func registerHotKey() {
+        guard hotKey == nil else { return }
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        let me = Unmanaged.passUnretained(self).toOpaque()
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, userData in
+            guard let userData else { return noErr }
+            let presenter = Unmanaged<CurtainPresenter>.fromOpaque(userData).takeUnretainedValue()
+            MainActor.assumeIsolated { presenter.startHold() }
+            return noErr
+        }, 1, &spec, me, &hotKeyHandler)
+        let id = EventHotKeyID(signature: OSType(0x4e494441), id: 1) // "NIDA"
+        let status = RegisterEventHotKey(UInt32(kVK_Escape), UInt32(cmdKey), id, GetApplicationEventTarget(),
+                                         0, &hotKey)
+        if status != noErr { Log.curtain.error("hot key not registered: \(status)") }
+    }
+
+    private func unregisterHotKey() {
+        if let hotKey { UnregisterEventHotKey(hotKey) }
+        if let hotKeyHandler { RemoveEventHandler(hotKeyHandler) }
+        hotKey = nil
+        hotKeyHandler = nil
+    }
+
+    /// After the screen saver, a lock or sleep the curtain comes back in front and takes the keyboard.
+    private func observeWake() {
+        let workspace = NSWorkspace.shared.notificationCenter
+        let distributed = DistributedNotificationCenter.default()
+        let events: [(NotificationCenter, Notification.Name)] = [
+            (workspace, NSWorkspace.screensDidWakeNotification),
+            (workspace, NSWorkspace.didWakeNotification),
+            (workspace, NSWorkspace.sessionDidBecomeActiveNotification),
+            (distributed, Notification.Name("com.apple.screensaver.didstop")),
+            (distributed, Notification.Name("com.apple.screenIsUnlocked")),
+        ]
+        wakeObservers = events.map { center, name in
+            (center, center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.bringToFront() }
+            })
+        }
+    }
+
+    private func bringToFront() {
+        guard !panels.isEmpty else { return }
+        panels.forEach { $0.orderFrontRegardless() }
+        panels.first?.makeKey()
+        Log.curtain.info("brought back to front")
     }
 
     /// Follows the keys themselves while held, because macOS does not always send the key-up of a

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **The curtain opens after the screen saver.** Holding ⌘ + Esc did nothing once the screen saver, a lock or sleep had taken the keyboard from the curtain. ⌘ + Esc now works while the curtain is closed whatever has the keyboard, and the curtain comes back in front when you return.
+
 ## 1.4.1
 
 ### Changed
