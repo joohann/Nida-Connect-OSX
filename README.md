@@ -1,5 +1,10 @@
 # Nida Connect
 
+> **This repository has moved to [joohann/Nida-Connect](https://github.com/joohann/Nida-Connect).**
+> From version 1.5.0 on, the Mac and Windows apps live there together, with one release for both.
+> Installed apps update there by themselves. This repository is archived and stays online, so older
+> installations still find their way to the new one.
+
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/joohann/Nida-Connect-OSX?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13 or later">
