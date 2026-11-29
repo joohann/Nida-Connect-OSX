@@ -4,21 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.4.1</title>
-      <pubDate>Sat, 21 Nov 2026 16:07:15 +0000</pubDate>
-      <sparkle:version>1.4.1</sparkle:version>
-      <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+      <title>Nida Connect 1.4.2</title>
+      <pubDate>Sun, 29 Nov 2026 12:47:26 +0000</pubDate>
+      <sparkle:version>1.4.2</sparkle:version>
+      <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect-OSX/releases/tag/v1.4.1</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect-OSX/releases/tag/v1.4.2</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
-### Changed
+### Fixed
 
-- **Curtain in the setup.** The alerts step of the setup now offers the prayer curtain too, and the alerts summary in the settings mentions it.
+- **The curtain opens after the screen saver.** Holding ⌘ + Esc did nothing once the screen saver, a lock or sleep had taken the keyboard from the curtain. ⌘ + Esc now works while the curtain is closed whatever has the keyboard, and the curtain comes back in front when you return.
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect-OSX/releases/download/v1.4.1/NidaConnect-1.4.1.dmg" type="application/octet-stream" sparkle:edSignature="Jb3KwTj4OYj4mdpk0gKsLks/I21WemYLVXLqj7jsEVfTdBAK0HXVs5FZLPEaGANpxxaRqrW12ZyuM2TrgjYMDA==" length="3923356"></enclosure>
+      <enclosure url="https://github.com/joohann/Nida-Connect-OSX/releases/download/v1.4.2/NidaConnect-1.4.2.dmg" type="application/octet-stream" sparkle:edSignature="3gjMZqh2mmUAgwQFPeHiA0ZgUYwRShemQC0jk0F/OHDCIBQwoMLMWuiO3cASCkSCS6m+lzUz9hIZ/ibOzXSEAQ==" length="3911860"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Fc8C88lI60DJ9oIStQEVJtmcz/680e2qA/jL12KxjxbWZsXK7vkIznJLqeqsf4V2wXr2/ajQHpKb0lvW5yiYDA==
-length: 1398
+edSignature: cjHgqzqryHMGB4wvbb8gAUz6cNgez4c0SEy6jQjJ8BJ/im7FOrbINY9yRIwZomId7QCGSV9qxZo0SqvJFQyjAA==
+length: 1538
 -->
